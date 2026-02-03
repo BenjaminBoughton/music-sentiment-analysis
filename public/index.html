@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Sentiment Analysis</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Music Sentiment Analysis</h1>
+            <p class="subtitle">Visualize the emotional landscape of your favorite songs</p>
+        </header>
+
+        <div class="search-section">
+            <div class="input-group">
+                <input type="text" id="artist" placeholder="Artist name (e.g., The Strokes)" />
+                <input type="text" id="title" placeholder="Song title (e.g., Reptilia)" />
+                <button id="analyzeBtn" onclick="analyzeSong()">Analyze</button>
+            </div>
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing emotions...</p>
+            </div>
+            <div id="error" class="error hidden"></div>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="song-info">
+                <h2 id="songTitle"></h2>
+                <p id="songArtist"></p>
+                <a id="geniusLink" target="_blank">View on Genius →</a>
+            </div>
+
+            <div class="visualization-section">
+                <h3>Emotional Breakdown</h3>
+                <div class="chart-container">
+                    <canvas id="emotionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="emotion-bars">
+                <h3>Detailed Scores</h3>
+                <div class="bars-container" id="emotionBars"></div>
+            </div>
+
+            <div class="lyrics-section">
+                <h3>Lyrics</h3>
+                <button class="toggle-btn" onclick="toggleLyrics()">Show/Hide Lyrics</button>
+                <div id="lyrics" class="lyrics hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by <a href="https://github.com/BenjaminBoughton" target="_blank">Benjamin Boughton</a></p>
+        <p>Powered by <a href="https://genius.com" target="_blank">Genius API</a> & <a href="https://huggingface.co/docs/transformers.js" target="_blank">Transformers.js</a></p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
